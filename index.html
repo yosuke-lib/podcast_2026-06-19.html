@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LIBZポッドキャスト戦略アドバイス資料</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #1a1a1a;
+    background: #f5f5f2;
+    padding: 2rem 1rem;
+  }
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 16px;
+    padding: 3rem;
+    border: 0.5px solid #e0e0d8;
+  }
+  h1 {
+    font-size: 22px;
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+  }
+  h2 {
+    font-size: 17px;
+    font-weight: 500;
+    margin: 2.5rem 0 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 0.5px solid #e0e0d8;
+  }
+  h3 {
+    font-size: 14px;
+    font-weight: 500;
+    color: #666;
+    margin: 0 0 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 11px;
+  }
+  p { margin: 0; }
+  ul { padding-left: 1.2rem; }
+  li { margin-bottom: 5px; }
+  .meta {
+    font-size: 13px;
+    color: #888;
+    margin-bottom: 2.5rem;
+  }
+
+  /* グリッド */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+
+  /* カード */
+  .card {
+    background: #fff;
+    border: 0.5px solid #e0e0d8;
+    border-radius: 12px;
+    padding: 1.25rem;
+  }
+  .card-secondary {
+    background: #f5f5f2;
+    border-radius: 8px;
+    padding: 1rem;
+  }
+  .card-featured {
+    border: 2px solid #b5d4f4;
+    border-radius: 12px;
+    padding: 1.25rem;
+  }
+
+  /* バッジ */
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+  }
+  .badge-blue { background: #e6f1fb; color: #185fa5; }
+  .badge-green { background: #eaf3de; color: #3b6d11; }
+  .badge-red { background: #fcebeb; color: #a32d2d; }
+  .badge-amber { background: #faeeda; color: #854f0b; }
+
+  /* テーブル */
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; padding: 8px 12px; font-weight: 500; color: #666; border-bottom: 0.5px solid #e0e0d8; }
+  td { padding: 8px 12px; border-bottom: 0.5px solid #e0e0d8; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+
+  /* メトリクスカード */
+  .metric-card {
+    background: #f5f5f2;
+    border-radius: 8px;
+    padding: 1rem;
+  }
+  .metric-label { font-size: 12px; color: #888; margin-bottom: 4px; }
+  .metric-value { font-size: 15px; font-weight: 500; }
+  .metric-sub { font-size: 12px; color: #888; margin-top: 4px; }
+
+  /* 区切り */
+  .section { margin-bottom: 2.5rem; }
+
+  /* 番号付きステップ */
+  .step { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 10px; }
+  .step-num {
+    min-width: 24px; height: 24px;
+    background: #e6f1fb; color: #185fa5;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 500;
+    flex-shrink: 0;
+  }
+
+  /* 左ボーダーアクセント */
+  .border-left {
+    border-left: 3px solid #b5d4f4;
+    padding-left: 1rem;
+    margin-bottom: 12px;
+  }
+
+  /* 成功・警告背景 */
+  .bg-success { background: #eaf3de; border-radius: 8px; padding: 1rem; }
+  .bg-danger  { background: #fcebeb; border-radius: 8px; padding: 1rem; }
+  .bg-info    { background: #e6f1fb; border-radius: 8px; padding: 1rem; }
+
+  .text-secondary { color: #666; }
+  .text-sm { font-size: 13px; }
+  .text-xs { font-size: 12px; }
+  .fw-500 { font-weight: 500; }
+
+  .gap-8 { display: grid; gap: 8px; }
+  .gap-10 { display: grid; gap: 10px; }
+  .gap-12 { display: grid; gap: 12px; }
+
+  @media (max-width: 640px) {
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    .page { padding: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <h1>LIBZポッドキャスト戦略アドバイス資料</h1>
+  <p class="meta">2026年6月 / アドバイザリーMTG用</p>
+
+  <!-- ===== 1. Podcastとは何か（本質） ===== -->
+  <div class="section">
+    <h2>Podcastとは何か：既存メディアとの本質的な違い</h2>
+    <div class="grid-2" style="margin-bottom:16px;">
+      <div class="card">
+        <h3>既存メディア（テレビ・YouTube広告など）</h3>
+        <div style="text-align:center; padding: 1rem 0; font-size:13px;">
+          <div class="card-secondary" style="margin-bottom:8px;">MC / 出演者</div>
+          <div style="color:#888; font-size:20px; margin:4px 0;">↓</div>
+          <div style="font-size:11px; color:#888; margin-bottom:4px;">プレゼン・伝える・説得する</div>
+          <div class="card-secondary">視聴者</div>
+        </div>
+        <p class="text-sm text-secondary">「あなたに伝えたいことがあります」という構造。目的・メッセージが先にある。</p>
+      </div>
+      <div class="card-featured">
+        <h3 style="color:#185fa5;">Podcast（本質的な形）</h3>
+        <div style="text-align:center; padding: 1rem 0; font-size:13px;">
+          <div style="display:flex; justify-content:center; gap:8px; margin-bottom:8px;">
+            <div class="bg-info" style="padding:8px 12px; border-radius:8px;">MC A</div>
+            <div class="bg-info" style="padding:8px 12px; border-radius:8px;">MC B</div>
+          </div>
+          <div style="font-size:11px; color:#888; margin-bottom:4px;">好きに話す・楽しんでいる・漏れ出る会話</div>
+          <div class="card-secondary">👁 覗き見る視聴者</div>
+        </div>
+        <p class="text-sm text-secondary">「あの人たちが楽しそうに話しているのを聞く」構造。視聴者は観客ではなく<span class="fw-500">傍聴者</span>。</p>
+      </div>
+    </div>
+    <div class="card">
+      <p class="fw-500" style="margin-bottom:8px;">企業Podcastでよくある失敗パターン</p>
+      <div class="grid-2">
+        <div class="bg-danger">
+          <p class="fw-500 text-sm" style="color:#a32d2d; margin-bottom:8px;">失敗の構造</p>
+          <ol style="padding-left:1.1rem; font-size:13px; color:#1a1a1a;">
+            <li style="margin-bottom:5px;">企業が「話したいテーマ」を先に決める</li>
+            <li style="margin-bottom:5px;">そのテーマのために2〜3人のMCを集める</li>
+            <li style="margin-bottom:5px;">MCたちは初対面 or 義務感で参加</li>
+            <li>熱量のない会話が生まれる</li>
+          </ol>
+        </div>
+        <div class="bg-danger">
+          <p class="fw-500 text-sm" style="color:#a32d2d; margin-bottom:8px;">なぜ失敗するか</p>
+          <p class="text-sm">企業の目的が先行し、MCが「楽しめる設計」になっていない。既存メディア（テレビの討論番組等）の形をちょっと変えただけになる。<span class="fw-500">ファンは熱量のある人間につく</span>ので、義務感で話しているMCには誰もつかない。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 2. 熱量が生まれる設計条件 ===== -->
+  <div class="section">
+    <h2>熱量が生まれる設計の条件</h2>
+    <div class="gap-10">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="text-sm"><span class="fw-500">MCが「このテーマ、もともと好きで語りたい」と思っている</span><br><span class="text-secondary">テーマがMCを選ぶのではなく、MCが自然に語りたいテーマから番組が生まれる</span></div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="text-sm"><span class="fw-500">MCたちの間に既存の関係性・化学反応がある</span><br><span class="text-secondary">初対面の組み合わせより、すでに話が弾む相手との収録の方が「覗き見感」が生まれる</span></div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="text-sm"><span class="fw-500">「続けること」自体が苦じゃない設計</span><br><span class="text-secondary">収録が「作業」ではなく「楽しみ」になっていると長続きする。長続きが唯一の武器</span></div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="text-sm"><span class="fw-500">企業のゴールは「副産物」として設定する</span><br><span class="text-secondary">「LIBZ認知を増やすためにやる」ではなく「MCが話したいことを話していたらLIBZが知られていた」という順序</span></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px; background:#f5f5f2; border:none;">
+      <p class="fw-500 text-sm" style="margin-bottom:6px;">この条件から導かれる企画の考え方</p>
+      <p class="text-sm text-secondary">起点は「MCがお金をもらわなくても話したいテーマ」。ただし、お金が発生しないと時間と思考リソースを割けないのも事実。だから企業の役割は「MCが話したいことを話せる環境をつくるスポンサー」になること。話す内容を決めるのではなく、続けられる条件を整える側に回る。</p>
+    </div>
+  </div>
+
+  <!-- ===== 3. 成功事例 ===== -->
+  <div class="section">
+    <h2>成功事例：MCの熱量が先にある番組</h2>
+    <div class="grid-2">
+
+      <div class="card">
+        <span class="badge badge-blue">A型 思想発信</span>
+        <p class="fw-500" style="font-size:15px; margin-bottom:1rem;">インサイドビジョン</p>
+        <div class="gap-10 text-sm">
+          <div>
+            <h3>MCの動機</h3>
+            <p>高木新平（NEWPEACE代表）が「経営者の本音の問いに向き合う対話」そのものが好きでやっている。成功者の綺麗な話ではなく、今まさにぶつかっている葛藤を90分かけて掘り下げる。「深夜1時」という演出も含め、番組自体が高木さんの思想の実践の場。</p>
+          </div>
+          <div>
+            <h3>番組の形</h3>
+            <p>脚本なし・編集最小限。生々しい対話をそのまま流す。リスナーは「覗き見ている」感覚で聴く。</p>
+          </div>
+          <div>
+            <h3>副産物として出た結果</h3>
+            <p><span class="fw-500">経営者からの問い合わせが多数。</span>「あの対話をしてほしい」とNEWPEACEへの仕事依頼に直結。番組がサービスのデモになっている。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-green">B型 課題発信</span>
+        <p class="fw-500" style="font-size:15px; margin-bottom:1rem;">ティーチャーティーチャー</p>
+        <div class="gap-10 text-sm">
+          <div>
+            <h3>MCの動機</h3>
+            <p>「教育・学校・先生」という社会課題をフラットに語ることへの使命感が先にある。会社の宣伝ではなく、テーマへの本気の関心が番組の核。語ること自体が活動のコア。</p>
+          </div>
+          <div>
+            <h3>番組の形</h3>
+            <p>会社名＝番組名で思想と一体化。教育というテーマで専門性を積み重ねる。自治体・学校が聴きやすいトーン・内容。</p>
+          </div>
+          <div>
+            <h3>副産物として出た結果</h3>
+            <p><span class="fw-500">自治体・学校からの問い合わせ → 講演依頼が発生。</span>「この人たちは本気で教育を考えている」という信頼の積み重ねが、登壇オファーという形で結実。番組がポートフォリオになっている。</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="card" style="margin-top:16px;">
+      <p class="fw-500" style="margin-bottom:12px;">2つの共通点：なぜ機能したか</p>
+      <div class="grid-3">
+        <div class="card-secondary">MCが<span class="fw-500">楽しんで続けている</span><br><span class="text-secondary text-xs">義務感ゼロ。収録が苦じゃない</span></div>
+        <div class="card-secondary">視聴者は<span class="fw-500">覗き見ている</span><br><span class="text-secondary text-xs">「伝えられる」のではなく漏れ出る会話を聴く</span></div>
+        <div class="card-secondary">ビジネス結果は<span class="fw-500">副産物</span><br><span class="text-secondary text-xs">狙って出したのではなく続けた結果ついてきた</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 4. 拡散を狙わない企業活用 ===== -->
+  <div class="section">
+    <h2>企業がPodcastを活用する別の文脈：拡散を狙わない使い方</h2>
+    <p class="text-sm text-secondary" style="margin-bottom:1rem;">「多くの人に届ける」のではなく、<span class="fw-500" style="color:#1a1a1a;">ごく少数の特定の人に深く届ける</span>用途。音声の収録しやすさ・距離感の近さというメリットをそのまま活かす。</p>
+    <div class="grid-2">
+
+      <div class="card">
+        <p class="fw-500" style="font-size:15px; margin-bottom:1rem;">採用面談の質を上げる</p>
+        <div class="gap-10 text-sm">
+          <div>
+            <h3>やること</h3>
+            <p>社長の本音トーク 30分 × 3本を収録。面談前に候補者に聴いてもらう。</p>
+          </div>
+          <div>
+            <h3>なぜ音声が向いているか</h3>
+            <ul>
+              <li>文章より人柄・温度感が伝わる</li>
+              <li>動画より収録・更新が圧倒的に楽</li>
+              <li>候補者が通勤中・移動中に聴ける</li>
+            </ul>
+          </div>
+          <div>
+            <h3>効果</h3>
+            <p>面談時点で候補者がすでに会社・社長への解像度が上がっている。「聴いてきました」という候補者との会話の質が変わる。ミスマッチも減る。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <p class="fw-500" style="font-size:15px; margin-bottom:1rem;">社内限定Podcastで組織活性化</p>
+        <div class="gap-10 text-sm">
+          <div>
+            <h3>やること</h3>
+            <p>社内限定で配信。部署をまたいだメンバーが雑談・近況・テーマトークを収録して流す。</p>
+          </div>
+          <div>
+            <h3>なぜ音声が向いているか</h3>
+            <ul>
+              <li>テキストより人となりが伝わる</li>
+              <li>会議や全社MTGより気軽に聴ける</li>
+              <li>エリア・拠点の壁を越えやすい</li>
+            </ul>
+          </div>
+          <div>
+            <h3>効果</h3>
+            <p>「名前は知っているけど話したことない」を減らす。リモートワーク環境での横のつながり・心理的安全性の醸成に使える。</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== 5. 計測・検証 ===== -->
+  <div class="section">
+    <h2>成功・失敗をどう計測するか</h2>
+    <p class="text-sm text-secondary" style="margin-bottom:1rem;">再生数やフォロワー数より、<span class="fw-500" style="color:#1a1a1a;">どこで・どんな会話が生まれているか</span>を見る。</p>
+    <div class="grid-2" style="margin-bottom:16px;">
+      <div class="card">
+        <p class="fw-500 text-sm" style="margin-bottom:10px;">短期（〜6か月）</p>
+        <p class="text-sm" style="margin-bottom:10px;">「ポッドキャスト聴きましたよ」から始まる会話が月に何件生まれているか。</p>
+        <p class="text-xs text-secondary">求職者との面談・営業商談・登録フォームなど、どのフェーズで生まれているかも重要。その会話が意味ある結果（面談通過・商談クロージング・質の高い登録）につながっているか。月3件あってそれが数字につながっているなら十分な兆候。</p>
+      </div>
+      <div class="card">
+        <p class="fw-500 text-sm" style="margin-bottom:10px;">中長期（6か月〜）</p>
+        <p class="text-sm" style="margin-bottom:10px;">ビジネスパーソンが見るジャンル（書籍・哲学・経済・組織論など）の文脈で、XやSNSの口コミ・記事に名前が出てくるか。</p>
+        <p class="text-xs text-secondary">「キャリア系」でなくていい。ビジネスパーソンが自然に触れるジャンルの中でポジションが取れているかどうか。月1件でも言及が出始めたら、ポジションができている証拠。ゼロが続くなら内容か届け方を見直す。</p>
+      </div>
+    </div>
+    <div class="card" style="background:#f5f5f2; border:none;">
+      <p class="fw-500 text-sm" style="margin-bottom:6px;">最低ラインとして意識すること</p>
+      <p class="text-sm text-secondary">リスナー1,000人以下は「存在していない」に近い。その規模になって初めてXで自然に名前が出始め、熱量高いリスナーが口コミを作ってくれる。1,000人に届くまでの期間を乗り越えられるかどうかが設計の問題。MCが楽しんで続けられるかどうかが唯一の突破口。</p>
+    </div>
+  </div>
+
+  <p class="text-xs text-secondary" style="text-align:right; margin-top:2rem;">作成：2026年6月</p>
+</div>
+</body>
+</html>
